@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0D1810">
+<title>경주 가족여행 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A84C;
+  --gold-light: #EDD98A;
+  --green: #1B3A2D;
+  --cream: #F8F3E8;
+  --rust: #C0581E;
+  --dark: #0D1810;
+  --dark2: #111D14;
+  --muted: #6B7E70;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bot: env(safe-area-inset-bottom, 0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--cream);font-family:'Noto Sans KR',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;min-height:100svh;display:flex;flex-direction:column;
+  justify-content:flex-end;align-items:flex-start;
+  padding:0 1.4rem calc(var(--safe-bot) + 5rem);
+  overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#0a1a0e 0%,#1a3020 40%,#0d1810 100%);
+}
+.hero-img-layer{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 90% 50% at 100% 20%, rgba(201,168,76,0.13) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 70% at 0% 80%, rgba(27,58,45,0.5) 0%, transparent 55%);
+}
+.hero-dots{
+  position:absolute;inset:0;opacity:0.06;
+  background-image:radial-gradient(circle, rgba(201,168,76,0.8) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+.hero-inner{position:relative;z-index:1;width:100%;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(201,168,76,0.4);
+  padding:0.35em 0.9em;border-radius:999px;margin-bottom:1.2rem;
+  animation:fadeUp 0.7s 0.1s ease both;opacity:0;
+}
+.hero h1{
+  font-family:'Noto Serif KR',serif;
+  font-size:clamp(2.8rem,13vw,5rem);
+  font-weight:700;line-height:1.05;
+  color:var(--cream);
+  animation:fadeUp 0.7s 0.25s ease both;opacity:0;
+}
+.hero h1 .kr{color:var(--gold);}
+.hero-desc{
+  margin-top:0.9rem;font-size:0.82rem;
+  color:rgba(248,243,232,0.55);line-height:1.7;
+  animation:fadeUp 0.7s 0.4s ease both;opacity:0;
+}
+.hero-chips{
+  display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:1.4rem;
+  animation:fadeUp 0.7s 0.52s ease both;opacity:0;
+}
+.chip{
+  display:inline-flex;align-items:center;gap:0.3rem;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(201,168,76,0.2);
+  border-radius:999px;padding:0.32em 0.85em;
+  font-size:0.72rem;color:var(--gold-light);
+}
+.hero-scroll{
+  position:absolute;bottom:calc(var(--safe-bot) + 4rem);right:1.4rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+  color:var(--muted);font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;
+  animation:fadeIn 1s 1.2s ease both;opacity:0;
+}
+.scroll-bar{width:1px;height:36px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollPulse 1.8s ease infinite;}
+
+/* ─── BOTTOM NAV ─── */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  background:rgba(13,24,16,0.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-top:1px solid rgba(201,168,76,0.12);
+  display:flex;padding:0.5rem 0 calc(var(--safe-bot) + 0.3rem);
+}
+.bnav-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:0.18rem;
+  border:none;background:transparent;color:var(--muted);
+  font-family:'Noto Sans KR',sans-serif;font-size:0.6rem;letter-spacing:0.03em;
+  cursor:pointer;padding:0.3rem 0;transition:color 0.2s;
+}
+.bnav-btn .ico{font-size:1.25rem;line-height:1;}
+.bnav-btn.on{color:var(--gold-light);}
+
+/* ─── PAGE / VIEW ─── */
+.page{max-width:500px;margin:0 auto;padding-bottom:calc(var(--safe-bot) + 5rem);}
+.view{display:none;}
+.view.on{display:block;animation:fadeIn 0.3s ease;}
+
+/* ─── SECTION HEADER ─── */
+.sh{padding:2.2rem 1.3rem 0;}
+.sh-label{font-size:0.58rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);margin-bottom:0.4rem;}
+.sh-title{font-family:'Noto Serif KR',serif;font-size:1.45rem;font-weight:700;margin-bottom:0.4rem;}
+.sh-bar{width:36px;height:2px;background:linear-gradient(to right,var(--gold),transparent);margin-bottom:1.3rem;}
+
+/* ─── DAY TABS ─── */
+.dtab-wrap{
+  position:sticky;top:0;z-index:200;
+  background:rgba(13,24,16,0.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding-top:var(--safe-top);
+  border-bottom:1px solid rgba(201,168,76,0.1);
+}
+.dtabs{display:flex;padding:0 1.3rem;overflow-x:auto;scrollbar-width:none;gap:0;}
+.dtabs::-webkit-scrollbar{display:none;}
+.dtab{
+  flex-shrink:0;padding:0.85rem 1rem 0.7rem;
+  border:none;background:transparent;color:var(--muted);
+  font-family:'Noto Sans KR',sans-serif;font-size:0.78rem;font-weight:500;
+  cursor:pointer;border-bottom:2px solid transparent;
+  line-height:1.4;white-space:nowrap;margin-bottom:-1px;
+  transition:all 0.2s;
+}
+.dtab.on{color:var(--gold-light);border-bottom-color:var(--gold);font-weight:700;}
+.dcon{display:none;}
+.dcon.on{display:block;animation:fadeIn 0.3s ease;}
+
+/* ─── TIMELINE ─── */
+.tl-wrap{position:relative;padding:1.4rem 1.3rem 0 2.8rem;}
+.tl-wrap::before{
+  content:'';position:absolute;left:1.9rem;top:2rem;bottom:1rem;
+  width:1px;background:linear-gradient(to bottom,rgba(201,168,76,0.6) 0%,rgba(201,168,76,0.05) 100%);
+}
+.tl{
+  position:relative;margin-bottom:0.9rem;
+  padding:1.1rem 1.1rem 1rem;
+  background:rgba(255,255,255,0.035);
+  border:1px solid rgba(201,168,76,0.12);
+  border-radius:14px;transition:transform 0.15s,border-color 0.2s;
+}
+.tl:active{transform:scale(0.99);}
+.dot{
+  position:absolute;left:-1.68rem;top:1.35rem;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--gold);box-shadow:0 0 8px rgba(201,168,76,0.7);
+}
+/* variants */
+.tl.meal{border-color:rgba(192,88,30,0.28);background:rgba(192,88,30,0.07);}
+.tl.meal .dot{background:var(--rust);box-shadow:0 0 7px rgba(192,88,30,0.6);}
+.tl.cafe{border-color:rgba(100,180,120,0.28);background:rgba(27,58,45,0.22);}
+.tl.cafe .dot{background:#7ecfa0;box-shadow:0 0 7px rgba(126,207,160,0.5);}
+.tl.bar{border-color:rgba(120,80,200,0.25);background:rgba(50,30,90,0.22);}
+.tl.bar .dot{background:#b8a0f0;box-shadow:0 0 7px rgba(184,160,240,0.5);}
+.tl.move{border-color:rgba(255,255,255,0.07);background:rgba(255,255,255,0.015);opacity:0.72;}
+.tl.move .dot{background:var(--muted);box-shadow:none;}
+.tl.night{border-color:rgba(80,100,200,0.25);background:rgba(30,30,80,0.18);}
+.tl.night .dot{background:#90a8f0;box-shadow:0 0 7px rgba(144,168,240,0.5);}
+.tl.night .ttype{color:#90a8f0;}
+
+.tbadge{
+  display:inline-block;font-size:0.62rem;letter-spacing:0.08em;
+  color:var(--gold);background:rgba(201,168,76,0.1);
+  border:1px solid rgba(201,168,76,0.2);
+  padding:0.18em 0.65em;border-radius:999px;margin-bottom:0.38rem;
+}
+.ttype{font-size:0.6rem;letter-spacing:0.13em;text-transform:uppercase;color:var(--rust);margin-bottom:0.28rem;}
+.cafe .ttype{color:#7ecfa0;}.bar .ttype{color:#b8a0f0;}.move .ttype{color:var(--muted);}
+.tname{font-family:'Noto Serif KR',serif;font-size:0.97rem;font-weight:700;color:var(--cream);margin-bottom:0.38rem;line-height:1.35;}
+.tdesc{font-size:0.8rem;color:rgba(248,243,232,0.65);line-height:1.8;margin-bottom:0.6rem;}
+.tags{display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.3rem;}
+.tag{font-size:0.62rem;padding:0.2em 0.62em;border-radius:999px;}
+.tc{background:rgba(27,58,45,0.7);color:#7EC8A0;border:1px solid rgba(126,200,160,0.28);}
+.tw{background:rgba(192,88,30,0.15);color:#F0A070;border:1px solid rgba(192,88,30,0.28);}
+.tk{background:rgba(100,120,200,0.15);color:#9DB8F0;border:1px solid rgba(100,120,200,0.28);}
+.tn{
+  background:rgba(3,199,90,0.1);color:#03C75A;
+  border:1px solid rgba(3,199,90,0.28);
+  text-decoration:none;display:inline-flex;align-items:center;gap:0.22em;
+  padding:0.2em 0.62em;border-radius:999px;font-size:0.62rem;
+  transition:background 0.2s;
+}
+.tn:active{background:rgba(3,199,90,0.22);}
+.rbox{
+  margin-top:0.55rem;padding:0.55rem 0.8rem;
+  background:rgba(201,168,76,0.06);
+  border-left:2px solid var(--gold);
+  border-radius:0 8px 8px 0;
+  font-size:0.77rem;color:rgba(248,243,232,0.58);font-style:italic;line-height:1.7;
+}
+.cafe .rbox{border-left-color:#7ecfa0;background:rgba(126,207,160,0.06);}
+.bar .rbox{border-left-color:#b8a0f0;background:rgba(184,160,240,0.06);}
+.night .rbox{border-left-color:#90a8f0;background:rgba(144,168,240,0.06);}
+
+/* ─── NIGHT TOUR BLOCK ─── */
+.night-block{
+  margin:0.9rem 0;
+  background:rgba(20,20,60,0.4);
+  border:1px solid rgba(100,120,220,0.3);
+  border-radius:14px;padding:1.1rem;
+}
+.night-block .nb-title{
+  font-family:'Noto Serif KR',serif;font-size:0.95rem;font-weight:700;
+  color:#b8ccf8;margin-bottom:0.7rem;display:flex;align-items:center;gap:0.5rem;
+}
+.nb-stops{display:flex;flex-direction:column;gap:0.5rem;}
+.nb-stop{
+  display:flex;align-items:center;gap:0.7rem;
+  font-size:0.8rem;color:rgba(248,243,232,0.7);
+}
+.nb-num{
+  flex-shrink:0;width:22px;height:22px;border-radius:50%;
+  background:rgba(100,120,220,0.3);border:1px solid rgba(144,168,240,0.4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.62rem;color:#90a8f0;font-weight:700;
+}
+.nb-arr{color:rgba(144,168,240,0.4);font-size:0.65rem;padding-left:0.3rem;}
+
+/* ─── BUDGET ─── */
+.bcard{
+  margin:1.3rem 1.3rem 0;
+  background:rgba(255,255,255,0.025);
+  border:1px solid rgba(201,168,76,0.14);
+  border-radius:14px;padding:1.2rem;
+}
+.bt{font-family:'Noto Serif KR',serif;font-size:0.93rem;color:var(--cream);font-weight:700;margin-bottom:0.85rem;}
+.br{display:flex;justify-content:space-between;padding:0.48rem 0;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.79rem;}
+.br:last-of-type{border-bottom:none;}
+.bi{color:rgba(248,243,232,0.65);}
+.ba{color:var(--gold-light);font-weight:600;}
+.btot{
+  display:flex;justify-content:space-between;
+  padding-top:0.75rem;margin-top:0.3rem;
+  border-top:1px solid rgba(201,168,76,0.28);
+  font-family:'Noto Serif KR',serif;font-size:0.93rem;font-weight:700;color:var(--cream);
+}
+.btot span:last-child{color:var(--gold);}
+
+/* ─── TOTAL BUDGET ─── */
+.total-card{
+  margin:2rem 1.3rem 0;
+  background:linear-gradient(135deg,rgba(27,58,45,0.3),rgba(13,24,16,0.5));
+  border:1px solid rgba(201,168,76,0.28);
+  border-radius:16px;padding:1.4rem;
+}
+
+/* ─── FOOD LIST ─── */
+.fl{display:flex;flex-direction:column;gap:0.6rem;margin-top:1rem;}
+.fc{border-radius:12px;padding:0.9rem 1rem;}
+.fc.meal{background:rgba(192,88,30,0.08);border:1px solid rgba(192,88,30,0.22);}
+.fc.cafe{background:rgba(27,58,45,0.28);border:1px solid rgba(126,207,160,0.22);}
+.fc.bar{background:rgba(50,30,90,0.22);border:1px solid rgba(184,160,240,0.22);}
+.fc-row{display:flex;justify-content:space-between;align-items:flex-start;gap:0.5rem;}
+.fc-label{font-size:0.58rem;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:0.18rem;}
+.fc.meal .fc-label{color:var(--rust);}
+.fc.cafe .fc-label{color:#7ecfa0;}
+.fc.bar .fc-label{color:#b8a0f0;}
+.fc-name{font-weight:700;color:var(--cream);font-size:0.9rem;margin-bottom:0.12rem;}
+.fc-sub{font-size:0.75rem;color:rgba(248,243,232,0.52);line-height:1.55;}
+.fc-link{
+  flex-shrink:0;align-self:center;
+  display:inline-flex;align-items:center;gap:0.2em;
+  font-size:0.68rem;color:#03C75A;text-decoration:none;
+  background:rgba(3,199,90,0.1);border:1px solid rgba(3,199,90,0.25);
+  padding:0.28em 0.7em;border-radius:999px;white-space:nowrap;
+  transition:background 0.2s;
+}
+.fc-link:active{background:rgba(3,199,90,0.22);}
+
+/* ─── TIPS ─── */
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin-top:1rem;}
+.tc2{background:rgba(27,58,45,0.28);border:1px solid rgba(27,58,45,0.6);border-radius:12px;padding:1rem;}
+.ti{font-size:1.3rem;margin-bottom:0.38rem;}
+.tt2{font-size:0.74rem;font-weight:700;color:var(--gold-light);margin-bottom:0.28rem;line-height:1.3;}
+.td{font-size:0.72rem;color:rgba(248,243,232,0.55);line-height:1.65;}
+
+/* ─── NOTICE ─── */
+.notice{
+  margin:0.5rem 0 0.9rem;
+  padding:0.85rem 1rem;
+  background:rgba(201,168,76,0.06);
+  border:1px solid rgba(201,168,76,0.18);
+  border-radius:12px;
+  font-size:0.78rem;color:rgba(248,243,232,0.62);line-height:1.75;
+}
+.notice strong{color:var(--gold-light);display:block;margin-bottom:0.2rem;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;}
+
+/* ─── FOOTER ─── */
+.footer{text-align:center;padding:2.5rem 1.4rem 1.5rem;border-top:1px solid rgba(201,168,76,0.08);margin-top:2.5rem;}
+.flogo{font-family:'Noto Serif KR',serif;font-size:1.2rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:0.3rem;}
+.fnote{font-size:0.7rem;color:var(--muted);line-height:2;}
+.orn{color:var(--gold);opacity:0.3;letter-spacing:0.4em;margin:0.4rem 0;font-size:0.9rem;}
+
+/* ─── ANIM ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.4);}50%{opacity:1;transform:scaleY(1);}}
+</style>
+</head>
+<body>
+
+<!-- ══════ HERO ══════ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-img-layer"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">✦ Family Travel 2026</div>
+    <h1>천년 고도<br><span class="kr">경주</span></h1>
+    <p class="hero-desc">신라의 숨결을 따라<br>3인 가족 2박 3일 여행 플랜</p>
+    <div class="hero-chips">
+      <div class="chip">📅 4월 3~5일</div>
+      <div class="chip">👨‍👩‍👧 3인 가족</div>
+      <div class="chip">🏨 코모도호텔</div>
+      <div class="chip">🌸 벚꽃 절정</div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-bar"></div>scroll</div>
+</section>
+
+<!-- ══════ MAIN ══════ -->
+<div class="page">
+
+  <!-- ───── VIEW: 일정 ───── -->
+  <div class="view on" id="v-plan">
+
+    <div class="sh">
+      <div class="sh-label">Itinerary</div>
+      <div class="sh-title">3일 여행 일정</div>
+      <div class="sh-bar"></div>
+    </div>
+
+    <!-- STICKY TABS -->
+    <div class="dtab-wrap">
+      <div class="dtabs">
+        <button class="dtab on" onclick="showDay(1)">Day 1 · 금<br><small style="font-size:0.58rem;opacity:0.65">체크인·야경투어</small></button>
+        <button class="dtab" onclick="showDay(2)">Day 2 · 토<br><small style="font-size:0.58rem;opacity:0.65">불국사·황리단길</small></button>
+        <button class="dtab" onclick="showDay(3)">Day 3 · 일<br><small style="font-size:0.58rem;opacity:0.65">보문·경주월드·귀가</small></button>
+      </div>
+    </div>
+
+    <!-- ═══ DAY 1 ═══ -->
+    <div class="dcon on" id="d1">
+      <div class="tl-wrap">
+
+        <div class="tl move"><div class="dot"></div>
+          <div class="tbadge">오후 도착</div>
+          <div class="ttype">이동 · 체크인</div>
+          <div class="tname">🚆 경주 도착 → 코모도호텔 체크인</div>
+          <div class="tdesc">신경주역 → 700번 버스 약 30분 → 보문단지. 짐 풀고 잠깐 쉬다가 저녁 식사 이동.</div>
+        </div>
+
+        <div class="tl meal"><div class="dot"></div>
+          <div class="tbadge">17:30 – 19:00</div>
+          <div class="ttype">🍽️ 저녁 · 추천 맛집</div>
+          <div class="tname">함양집 — 한우 물회</div>
+          <div class="tdesc">경주 대표 한우 물회 맛집. 시원하고 달콤한 육수에 신선한 한우가 어우러지는 경주만의 별미. 로봇이 음식을 서빙하는 것으로도 유명. 인기 맛집이라 웨이팅 가능 — 미리 번호표 대기 권장.<br><br>⚠️ <strong style="color:#F0A070;">수·목요일 휴무</strong> → 금요일 방문 가능!</div>
+          <div class="tags">
+            <span class="tag tc">1인 약 15,000~20,000원</span>
+            <span class="tag tw">수·목 휴무 (금 방문 ✅)</span>
+            <a class="tn" href="https://naver.me/xONfhXKr" target="_blank">🗺 지도</a>
+          </div>
+          <div class="rbox">💡 경주에서만 맛볼 수 있는 한우 물회. 아이도 달큰한 육수에 거부감 없이 잘 먹음.</div>
+        </div>
+
+        <div class="tl move"><div class="dot"></div>
+          <div class="tbadge">18:50</div>
+          <div class="ttype">이동</div>
+          <div class="tname">🚌 황리단길 → 야경 투어 출발지 이동</div>
+          <div class="tdesc">식사 후 도보로 야경 투어 시작. 동궁과 월지까지 도보 약 10분.</div>
+        </div>
+
+        <!-- 야경 투어 블록 -->
+        <div class="night-block">
+          <div class="nb-title">🌙 19:00 경주 야경 투어 코스</div>
+          <div class="nb-stops">
+            <div class="nb-stop"><div class="nb-num">1</div><span>🌊 <strong style="color:var(--cream);">동궁과 월지</strong> — 수면 반영 야간 조명, 경주 야경 No.1 <span style="font-size:0.72rem;color:var(--gold);">약 40분</span></span></div>
+            <div class="nb-arr">↓ 도보 5분</div>
+            <div class="nb-stop"><div class="nb-num">2</div><span>🌙 <strong style="color:var(--cream);">첨성대</strong> — 야간 조명 + 봄꽃 라이트업 <span style="font-size:0.72rem;color:var(--gold);">약 20분</span></span></div>
+            <div class="nb-arr">↓ 도보 3분</div>
+            <div class="nb-stop"><div class="nb-num">3</div><span>🌲 <strong style="color:var(--cream);">계림</strong> — 신라 왕족 기원 신성한 숲. 야간 분위기 신비로움 <span style="font-size:0.72rem;color:var(--gold);">약 15분</span></span></div>
+            <div class="nb-arr">↓ 도보 3분</div>
+            <div class="nb-stop"><div class="nb-num">4</div><span>🏡 <strong style="color:var(--cream);">교촌마을</strong> — 한옥 골목 야간 산책 + 황남빵 구매 <span style="font-size:0.72rem;color:var(--gold);">약 20분</span></span></div>
+            <div class="nb-arr">↓ 도보 5분</div>
+            <div class="nb-stop"><div class="nb-num">5</div><span>🌉 <strong style="color:var(--cream);">월정교</strong> — 붉은 기둥 강물 반영, 드라마 도깨비 촬영지 <span style="font-size:0.72rem;color:var(--gold);">약 25분</span></span></div>
+          </div>
+          <div style="margin-top:0.8rem;font-size:0.75rem;color:rgba(248,243,232,0.5);line-height:1.7;">
+            📍 5개 코스 모두 도보 이동 가능 · 총 소요 약 2시간 · 입장료: 동궁과 월지 3,000원/인, 나머지 무료
+          </div>
+        </div>
+
+        <div class="tl night"><div class="dot"></div>
+          <div class="tbadge">21:00 – 22:00</div>
+          <div class="ttype">🍸 선택 · 어른 타임</div>
+          <div class="tname">프렙 (Bar Prep) — 릉 뷰 칵테일 바</div>
+          <div class="tdesc">월정교에서 도보 8분. 고분(릉) 뷰가 정면으로 보이는 이색 바. 경주 로컬 재료 칵테일로 유명. 리뷰 4.9점. 아이 재운 후 어른 타임으로 완벽. ※ 수요일 휴무. 금·토 새벽 2시까지.</div>
+          <div class="tags">
+            <span class="tag tc">칵테일 1잔 15,000~22,000원</span>
+            <span class="tag tw">🚫 수요일 휴무</span>
+            <a class="tn" href="https://naver.me/xKyJs9YM" target="_blank">🗺 지도</a>
+          </div>
+          <div class="rbox">💡 야경 투어 마치고 걸어서 바로 이동 가능. 릉 뷰 야경 보며 칵테일 한 잔으로 완벽한 첫날 마무리.</div>
+        </div>
+
+      </div>
+      <div class="bcard">
+        <div class="bt">💰 Day 1 예상 비용 (3인)</div>
+        <div class="br"><span class="bi">교통 (버스)</span><span class="ba">~6,000원</span></div>
+        <div class="br"><span class="bi">함양집 저녁</span><span class="ba">~55,000원</span></div>
+        <div class="br"><span class="bi">동궁과 월지 입장</span><span class="ba">9,000원</span></div>
+        <div class="br"><span class="bi">간식·음료</span><span class="ba">~15,000원</span></div>
+        <div class="br"><span class="bi">프렙 바 (선택, 2인)</span><span class="ba">~35,000원</span></div>
+        <div class="btot"><span>합계</span><span>약 8~12만원</span></div>
+      </div>
+    </div>
+
+    <!-- ═══ DAY 2 ═══ -->
+    <div class="dcon" id="d2">
+      <div class="tl-wrap">
+
+        <div class="tl meal"><div class="dot"></div>
+          <div class="tbadge">08:30 – 09:30</div>
+          <div class="ttype">🍙 아점 · 추천 맛집</div>
+          <div class="tname">교리김밥 — 경주 명물 김밥</div>
+          <div class="tdesc">경주 대표 김밥 맛집. 아담하고 소박하지만 경주 사람들이 즐겨 찾는 로컬 명소. 출발 전 든든하게. 주말 오전 웨이팅 있을 수 있어 일찍 방문 권장. ※ 수요일 휴무.</div>
+          <div class="tags">
+            <span class="tag tc">1인 약 5,000~8,000원</span>
+            <span class="tag tw">수요일 휴무</span>
+            <a class="tn" href="https://naver.me/xRgVmGoX" target="_blank">🗺 지도</a>
+          </div>
+          <div class="rbox">💡 불국사 가기 전 아침 겸 점심. 가볍고 든든하게 챙겨서 이동.</div>
+        </div>
+
+        <div class="tl move"><div class="dot"></div>
+          <div class="tbadge">09:30</div>
+          <div class="ttype">이동</div>
+          <div class="tname">🚌 시내 → 석굴암 (버스 12번 또는 10·11번, 약 40분)</div>
+          <div class="tdesc">석굴암 먼저 올라갔다가 내려오면서 불국사 방문하는 순서가 효율적.</div>
+        </div>
+
+        <div class="tl"><div class="dot"></div>
+          <div class="tbadge">10:10 – 11:10</div>
+          <div class="ttype">🪨 UNESCO 세계문화유산</div>
+          <div class="tname">석굴암</div>
+          <div class="tdesc">8세기 신라인이 화강암을 깎아 만든 세계적 걸작. 실내 촬영 불가 — 눈에 새기는 경험. 전망대에서 맑은 날 동해 조망 가능.</div>
+          <div class="tags">
+            <span class="tag tc">성인 6,000원 (불국사 통합)</span>
+            <span class="tag tk">👧 역사 교육 최고</span>
+          </div>
+          <div class="rbox">💡 "옛날 사람들이 이걸 손으로 만들었어" — 들려주면 아이 경외감 각인.</div>
+        </div>
+
+        <div class="tl"><div class="dot"></div>
+          <div class="tbadge">11:20 – 13:00</div>
+          <div class="ttype">🛕 UNESCO 세계문화유산</div>
+          <div class="tname">불국사</div>
+          <div class="tdesc">다보탑·석가탑 등 국보 직관. 4월 경내 벚꽃+산벚꽃 절정. 아이에게 신라 이야기 들려주면 교육 효과 극대화. 경내 산책하듯 여유롭게.</div>
+          <div class="tags">
+            <span class="tag tc">석굴암 통합 입장 포함</span>
+            <span class="tag tk">👧 벚꽃 + 역사 동시에</span>
+          </div>
+          <div class="rbox">💡 4월 불국사 벚꽃은 경주 여행 하이라이트 중 하나. 봄꽃과 석탑의 조화 = 최고의 사진.</div>
+        </div>
+
+        <div class="tl move"><div class="dot"></div>
+          <div class="tbadge">13:00</div>
+          <div class="ttype">이동</div>
+          <div class="tname">🚌 불국사 → 시내 (버스 약 35~40분)</div>
+        </div>
+
+        <div class="tl"><div class="dot"></div>
+          <div class="tbadge">13:50 – 14:30</div>
+          <div class="ttype">🌿 산책 코스</div>
+          <div class="tname">오릉 돌담길</div>
+          <div class="tdesc">신라 초기 왕들의 능이 모여 있는 오릉을 감싸는 돌담 산책길. 4월엔 벚꽃 터널이 펼쳐져 경주에서 가장 아름다운 봄길 중 하나. 대릉원 인근이라 동선 연결 자연스러움.</div>
+          <div class="tags">
+            <span class="tag tc">무료</span>
+            <span class="tag tk">🌸 4월 벚꽃 터널 절정</span>
+          </div>
+          <div class="rbox">💡 인파가 적고 한적해서 가족끼리 여유롭게 산책하기 좋음. 사진 명소.</div>
+        </div>
+
+        <div class="tl"><div class="dot"></div>
+          <div class="tbadge">14:40 – 16:30</div>
+          <div class="ttype">🏺 국립박물관</div>
+          <div class="tname">경주 국립박물관</div>
+          <div class="tdesc">오릉에서 도보 10분. 에밀레종·금관·황금장신구 실물 관람. 무료! 어린이 체험관 별도 운영. 불국사·석굴암 본 후 박물관이라 유물 이해가 훨씬 풍부해짐.</div>
+          <div class="tags">
+            <span class="tag tc">무료 🎉</span>
+            <span class="tag tk">👧 어린이 체험관 별도</span>
+          </div>
+          <div class="rbox">💡 에밀레종 전설을 미리 아이에게 들려주면 실물 앞에서 감동 두 배.</div>
+        </div>
+
+        <div class="tl"><div class="dot"></div>
+          <div class="tbadge">16:40 – 18:00</div>
+          <div class="ttype">🏛️ 역사 유적</div>
+          <div class="tname">대릉원 (천마총 포함)</div>
+          <div class="tdesc">박물관 도보 5분. 23기 신라 왕릉 고분 공원. 천마총 내부 직접 입장 — 아이 최강 체험. 4월 봄꽃 + 초록 잔디 언덕. 넓어서 아이가 뛰어놀기도 좋음.</div>
+          <div class="tags">
+            <span class="tag tc">3,000원/인</span>
+            <span class="tag tk">👧 교과서 속 유적 체험</span>
+          </div>
+        </div>
+
+        <div class="tl meal"><div class="dot"></div>
+          <div class="tbadge">18:30 – 20:00</div>
+          <div class="ttype">🍽️ 저녁 · 황리단길</div>
+          <div class="tname">황리단길 저녁 식사</div>
+          <div class="tdesc">대릉원에서 도보 5분. 향화정(육회·꼬막 비빔밥) 또는 온목당(곰탕칼국수) 추천. 주말 저녁은 웨이팅 가능 — 캐치테이블 예약 권장.</div>
+          <div class="tags">
+            <span class="tag tc">3인 약 45,000~60,000원</span>
+            <span class="tag tw">📱 캐치테이블 예약 권장</span>
+            <a class="tn" href="https://naver.me/xONfhXKr" target="_blank">🗺 향화정</a>
+            <a class="tn" href="https://naver.me/xRgVmGoX" target="_blank">🗺 온목당</a>
+          </div>
+          <div class="rbox">💡 황남빵 본점도 근처 — 식사 전 번호표 먼저 뽑고 식사 후 찾아가는 방식 추천.</div>
+        </div>
+
+        <div class="tl cafe"><div class="dot"></div>
+          <div class="tbadge">20:00 – 20:40</div>
+          <div class="ttype">☕ 카페 · 야간 산책</div>
+          <div class="tname">보우하사 또는 황리단길 카페</div>
+          <div class="tdesc">저녁 식사 후 황리단길 야간 산책 + 카페. 보우하사(스페셜티 드립 커피)가 바로 인근.</div>
+          <div class="tags">
+            <span class="tag tc">커피 6,000~8,000원</span>
+            <a class="tn" href="https://naver.me/FkapnR8q" target="_blank">🗺 보우하사</a>
+          </div>
+        </div>
+
+      </div>
+      <div class="bcard">
+        <div class="bt">💰 Day 2 예상 비용 (3인)</div>
+        <div class="br"><span class="bi">교통 (버스)</span><span class="ba">~8,000원</span></div>
+        <div class="br"><span class="bi">교리김밥 아점</span><span class="ba">~20,000원</span></div>
+        <div class="br"><span class="bi">석굴암+불국사 입장</span><span class="ba">18,000원</span></div>
+        <div class="br"><span class="bi">국립박물관</span><span class="ba">무료</span></div>
+        <div class="br"><span class="bi">대릉원 입장</span><span class="ba">9,000원</span></div>
+        <div class="br"><span class="bi">저녁 (황리단길)</span><span class="ba">~50,000원</span></div>
+        <div class="br"><span class="bi">황남빵+카페+간식</span><span class="ba">~35,000원</span></div>
+        <div class="btot"><span>합계</span><span>약 14~16만원</span></div>
+      </div>
+    </div>
+
+    <!-- ═══ DAY 3 ═══ -->
+    <div class="dcon" id="d3">
+      <div class="tl-wrap">
+
+        <div class="tl"><div class="dot"></div>
+          <div class="tbadge">08:30 – 09:30</div>
+          <div class="ttype">🚲 아침 산책</div>
+          <div class="tname">보문호수 벚꽃 자전거 산책</div>
+          <div class="tdesc">숙소 바로 앞 4km 호숫가 둘레길. 4월 벚꽃 터널 라이딩은 경주 여행 최고 추억 중 하나. 아침 일찍 나오면 인파 없이 벚꽃 독점 가능.</div>
+          <div class="tags">
+            <span class="tag tc">자전거 대여 약 3,000원/인</span>
+            <span class="tag tk">🌸 벚꽃 터널 라이딩</span>
+          </div>
+          <div class="rbox">💡 황남빵을 호수 벤치에서 먹는 아침 피크닉도 강추!</div>
+        </div>
+
+        <div class="tl meal"><div class="dot"></div>
+          <div class="tbadge">09:30 – 10:30</div>
+          <div class="ttype">🥐 아침 식사</div>
+          <div class="tname">보문단지 카페 브런치</div>
+          <div class="tdesc">보문호수 주변 카페에서 가볍게 브런치. 또는 전날 구매한 황남빵으로 호수 피크닉.</div>
+          <div class="tags"><span class="tag tc">약 20,000~30,000원</span></div>
+        </div>
+
+        <div class="tl move"><div class="dot"></div>
+          <div class="tbadge">10:30</div>
+          <div class="ttype">이동</div>
+          <div class="tname">🏨 체크아웃 → 짐 보관 → 경주월드 (버스 약 10분)</div>
+          <div class="tdesc">짐은 프런트에 보관. 귀가 전 찾으면 됨.</div>
+        </div>
+
+        <div class="tl"><div class="dot"></div>
+          <div class="tbadge">11:00 – 14:30</div>
+          <div class="ttype">🎡 테마파크</div>
+          <div class="tname">경주월드 — 아이 여행 하이라이트!</div>
+          <div class="tdesc">보문단지 내 위치. 롤러코스터·바이킹·회전목마 등 다양한 놀이기구. Day 1~2에 역사 유적을 열심히 따라다닌 아이를 위한 완벽한 '보상 코스'. 4월 봄 시즌 이벤트 진행 중.</div>
+          <div class="tags">
+            <span class="tag tc">자유이용권 약 35,000원/인</span>
+            <span class="tag tk">👧 아이 만족도 ★★★★★</span>
+          </div>
+          <div class="rbox">💡 마지막 날 배치 전략 — 아이가 경주를 "정말 재미있었던 여행"으로 기억하게 만드는 핵심!</div>
+        </div>
+
+        <div class="tl meal"><div class="dot"></div>
+          <div class="tbadge">14:30 – 15:30</div>
+          <div class="ttype">🍽️ 점심 + 귀가 준비</div>
+          <div class="tname">경주월드 내 식당 → 짐 찾기 → 신경주역</div>
+          <div class="tdesc">신경주역까지 버스 약 40~50분. 황남빵·경주법주 등 기념품 챙겨서 즐거운 마무리. KTX 서울까지 약 2시간 10분.</div>
+          <div class="tags"><span class="tag tc">식사 약 30,000~45,000원</span></div>
+        </div>
+
+      </div>
+
+      <div class="notice">
+        <strong>💡 일요일 추천 포인트</strong>
+        경주월드 대신 시간이 여유롭다면 — 첨성대 낮 방문(전날 야간과 비교) + 황리단길 카페 투어도 좋은 대안. 귀가 시간에 맞춰 탄력적으로 조정하세요.
+      </div>
+
+      <div class="bcard">
+        <div class="bt">💰 Day 3 예상 비용 (3인)</div>
+        <div class="br"><span class="bi">교통 (버스)</span><span class="ba">~5,000원</span></div>
+        <div class="br"><span class="bi">자전거 대여</span><span class="ba">~9,000원</span></div>
+        <div class="br"><span class="bi">경주월드 자유이용권</span><span class="ba">~105,000원</span></div>
+        <div class="br"><span class="bi">식사+간식</span><span class="ba">~50,000원</span></div>
+        <div class="btot"><span>합계</span><span>약 17~19만원</span></div>
+      </div>
+    </div>
+
+    <!-- 총 예산 -->
+    <div class="total-card">
+      <div class="bt" style="font-size:0.97rem;">🗓️ 3인 가족 총 예상 비용</div>
+      <div class="br"><span class="bi">Day 1 (체크인·야경투어)</span><span class="ba">8~12만원</span></div>
+      <div class="br"><span class="bi">Day 2 (불국사·박물관·황리단길)</span><span class="ba">14~16만원</span></div>
+      <div class="br"><span class="bi">Day 3 (보문·경주월드·귀가)</span><span class="ba">17~19만원</span></div>
+      <div class="br"><span class="bi">KTX 왕복 (3인)</span><span class="ba">18~24만원</span></div>
+      <div class="br"><span class="bi">숙박 코모도호텔 2박</span><span class="ba">20~30만원</span></div>
+      <div class="btot" style="font-size:0.97rem;"><span>총합계</span><span>약 77~101만원</span></div>
+    </div>
+
+  </div><!-- /v-plan -->
+
+  <!-- ───── VIEW: 맛집 ───── -->
+  <div class="view" id="v-food">
+    <div class="sh">
+      <div class="sh-label">Food & Cafe</div>
+      <div class="sh-title">맛집 · 카페 리스트</div>
+      <div class="sh-bar"></div>
+      <div class="fl">
+
+        <div class="fc meal">
+          <div class="fc-row">
+            <div class="fc-info">
+              <div class="fc-label">🍽️ 맛집 · Day1 저녁</div>
+              <div class="fc-name">함양집</div>
+              <div class="fc-sub">한우 물회 · 보문단지 인근 · 수·목 휴무<br>⚠️ 웨이팅 있을 수 있음</div>
+            </div>
+            <a class="fc-link" href="https://naver.me/xONfhXKr" target="_blank">🗺 지도</a>
+          </div>
+        </div>
+
+        <div class="fc meal">
+          <div class="fc-row">
+            <div class="fc-info">
+              <div class="fc-label">🍙 맛집 · Day2 아점</div>
+              <div class="fc-name">교리김밥</div>
+              <div class="fc-sub">경주 명물 김밥 · 탑동 · 수요일 휴무<br>주말 8:30 오픈</div>
+            </div>
+            <a class="fc-link" href="https://naver.me/5Gc48MzE" target="_blank">🗺 지도</a>
+          </div>
+        </div>
+
+        <div class="fc meal">
+          <div class="fc-row">
+            <div class="fc-info">
+              <div class="fc-label">🍽️ 맛집 · Day2 저녁 택1</div>
+              <div class="fc-name">향화정</div>
+              <div class="fc-sub">육회·꼬막 비빔밥·해물파전 · 황리단길<br>⭐ 캐치테이블 예약 필수</div>
+            </div>
+            <a class="fc-link" href="https://naver.me/xONfhXKr" target="_blank">🗺 지도</a>
+          </div>
+        </div>
+
+        <div class="fc meal">
+          <div class="fc-row">
+            <div class="fc-info">
+              <div class="fc-label">🍜 맛집 · Day2 저녁 택1</div>
+              <div class="fc-name">온목당</div>
+              <div class="fc-sub">곰탕칼국수·비빔칼국수 · 황리단길 본점<br>리뷰 4.9점 · 브레이크 16~17시</div>
+            </div>
+            <a class="fc-link" href="https://naver.me/xRgVmGoX" target="_blank">🗺 지도</a>
+          </div>
+        </div>
+
+        <div class="fc cafe">
+          <div class="fc-row">
+            <div class="fc-info">
+              <div class="fc-label">☕ 카페 · Day2 저녁 후</div>
+              <div class="fc-name">보우하사</div>
+              <div class="fc-sub">스페셜티 드립 커피 · 황리단길 인근<br>일제강점기 가옥 개조 고즈넉한 공간</div>
+            </div>
+            <a class="fc-link" href="https://naver.me/FkapnR8q" target="_blank">🗺 지도</a>
+          </div>
+        </div>
+
+        <div class="fc cafe">
+          <div class="fc-row">
+            <div class="fc-info">
+              <div class="fc-label">☕ 카페 · 선택</div>
+              <div class="fc-name">러스틱커피</div>
+              <div class="fc-sub">시골 뷰 + 고양이 🐱 · 외동읍<br>수요일 휴무 · 석굴암 이동 루트</div>
+            </div>
+            <a class="fc-link" href="https://naver.me/IFEw19WU" target="_blank">🗺 지도</a>
+          </div>
+        </div>
+
+        <div class="fc cafe">
+          <div class="fc-row">
+            <div class="fc-info">
+              <div class="fc-label">☕ 카페 · 선택</div>
+              <div class="fc-name">포워드</div>
+              <div class="fc-sub">광활한 논밭 뷰 · 통일전 근처<br>2층 테라스 전망 압도적</div>
+            </div>
+            <a class="fc-link" href="https://naver.me/5Gc48wdd" target="_blank">🗺 지도</a>
+          </div>
+        </div>
+
+        <div class="fc bar">
+          <div class="fc-row">
+            <div class="fc-info">
+              <div class="fc-label">🍸 바 · Day1 밤 (어른)</div>
+              <div class="fc-name">프렙 (Bar Prep)</div>
+              <div class="fc-sub">릉 뷰 칵테일 바 · 리뷰 4.9점<br>수요일 휴무 · 금·토 새벽 2시까지</div>
+            </div>
+            <a class="fc-link" href="https://naver.me/xKyJs9YM" target="_blank">🗺 지도</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div><!-- /v-food -->
+
+  <!-- ───── VIEW: 팁 ───── -->
+  <div class="view" id="v-tips">
+    <div class="sh">
+      <div class="sh-label">Tips & Info</div>
+      <div class="sh-title">꿀팁 · 주의사항</div>
+      <div class="sh-bar"></div>
+      <div class="tg">
+        <div class="tc2"><div class="ti">🌸</div><div class="tt2">4월 = 벚꽃 절정</div><div class="td">보문단지·불국사·오릉 돌담길 모두 벚꽃 피크. 경주 벚꽃은 전국 TOP3. 오전 일찍 이동 필수.</div></div>
+        <div class="tc2"><div class="ti">🍽️</div><div class="tt2">함양집 웨이팅</div><div class="td">인기 맛집으로 줄 있을 수 있음. 도착 직후 번호표 먼저 받고 기다리는 방식 추천.</div></div>
+        <div class="tc2"><div class="ti">📱</div><div class="tt2">향화정 예약 필수</div><div class="td">토요일 저녁 성수기. 캐치테이블 앱 사전 예약 필수. 안 하면 1~2시간 대기.</div></div>
+        <div class="tc2"><div class="ti">🍞</div><div class="tt2">황남빵 타이밍</div><div class="td">주말 1~2시간 대기. 번호표 뽑고 대릉원·황리단길 보고 찾아오는 방식.</div></div>
+        <div class="tc2"><div class="ti">🌙</div><div class="tt2">야경 코스 순서</div><div class="td">동궁월지→첨성대→계림→교촌→월정교 순서가 도보 동선상 가장 효율적.</div></div>
+        <div class="tc2"><div class="ti">🪨</div><div class="tt2">석굴암 먼저!</div><div class="td">석굴암 올라갔다 내려오면서 불국사 방문이 체력적으로 효율적. 오전 일찍 출발 필수.</div></div>
+        <div class="tc2"><div class="ti">🚌</div><div class="tt2">버스 앱 필수</div><div class="td">카카오맵·네이버지도 실시간 확인. 주요 관광지 배차 15~30분. 여유 있게 잡을 것.</div></div>
+        <div class="tc2"><div class="ti">🎡</div><div class="tt2">경주월드 전략</div><div class="td">마지막 날 배치 = 역사 유적 따라다닌 아이에게 보상. "경주 또 가고 싶어!" 만드는 열쇠.</div></div>
+      </div>
+
+      <div style="margin-top:1.8rem;">
+        <div class="sh-label">숙소</div>
+        <div style="font-size:0.97rem;font-family:'Noto Serif KR',serif;font-weight:700;color:var(--cream);margin-bottom:0.4rem;">🏨 코모도호텔 경주</div>
+        <div class="sh-bar"></div>
+        <div style="font-size:0.79rem;color:rgba(248,243,232,0.6);line-height:1.85;margin-bottom:0.9rem;">
+          보문단지 중심 · 보문호수 도보 5분 · 경주월드 버스 10분<br>황리단길·시내 60번 버스 약 25분 · 2박 예상 15~25만원
+        </div>
+        <a href="https://naver.me/FJ6W0TpH" target="_blank" style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(3,199,90,0.1);border:1px solid rgba(3,199,90,0.28);color:#03C75A;padding:0.5em 1.1em;border-radius:999px;font-size:0.78rem;text-decoration:none;">🗺 네이버지도에서 보기</a>
+      </div>
+    </div>
+  </div><!-- /v-tips -->
+
+  <div class="footer">
+    <div class="flogo">慶州 · 경주</div>
+    <div class="orn">— ✦ —</div>
+    <p class="fnote">
+      2026년 4월 3~5일 · 3인 가족 · 코모도호텔 경주<br>
+      함양집 수·목 휴무 / 교리김밥 수요일 휴무 / 프렙 수요일 휴무<br>
+      향화정 캐치테이블 사전 예약 강력 권장<br>
+      버스 시간표·입장료 방문 전 재확인 권장
+    </p>
+  </div>
+
+</div><!-- /page -->
+
+<!-- BOTTOM NAV -->
+<nav class="bnav">
+  <button class="bnav-btn on" id="b-plan" onclick="showView('plan')"><span class="ico">📅</span>일정</button>
+  <button class="bnav-btn" id="b-food" onclick="showView('food')"><span class="ico">🍜</span>맛집·카페</button>
+  <button class="bnav-btn" id="b-tips" onclick="showView('tips')"><span class="ico">💡</span>꿀팁·정보</button>
+</nav>
+
+<script>
+function showView(n){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.bnav-btn').forEach(e=>e.classList.remove('on'));
+  document.getElementById('v-'+n).classList.add('on');
+  document.getElementById('b-'+n).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showDay(n){
+  document.querySelectorAll('.dcon').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.dtab').forEach(e=>e.classList.remove('on'));
+  document.getElementById('d'+n).classList.add('on');
+  document.querySelectorAll('.dtab')[n-1].classList.add('on');
+  const tabEl=document.querySelector('.dtab-wrap');
+  const y=tabEl.getBoundingClientRect().top+window.scrollY-1;
+  window.scrollTo({top:y,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
